@@ -1,0 +1,28 @@
+{
+  "name": "doctools-converter",
+  "version": "1.0.0",
+  "description": "Local Word <-> PDF converter using LibreOffice (Word to PDF, PDF to Word, Compress PDF)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "pdf",
+    "word",
+    "converter",
+    "libreoffice",
+    "node",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jszip": "^3.10.1",
+    "multer": "^2.0.2",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.34.5"
+  }
+}

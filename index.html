@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DocTools - Word & PDF Converter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">DocTools</div>
+      <nav class="nav">
+        <a href="#" class="nav-link active">Convert</a>
+        <a href="#" class="nav-link">Tools</a>
+        <a href="#" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Word & PDF Conversion</h1>
+          <p>Convert, compress, split, merge, sign PDFs and convert PNG/JPG images locally on your computer.</p>
+
+          <div class="tool-switcher">
+            <button class="tool-tab active" data-tool="word-to-pdf">Word to PDF</button>
+            <button class="tool-tab" data-tool="pdf-to-word">PDF to Word</button>
+            <button class="tool-tab" data-tool="compress-pdf">Compress PDF</button>
+            <button class="tool-tab" data-tool="split-pdf">Split PDF</button>
+            <button class="tool-tab" data-tool="merge-pdf">Merge PDF</button>
+            <button class="tool-tab" data-tool="sign-pdf">Sign PDF</button>
+            <button class="tool-tab" data-tool="png-to-jpg">PNG to JPG</button>
+            <button class="tool-tab" data-tool="jpg-to-png">JPG to PNG</button>
+          </div>
+        </div>
+
+        <!-- Word to PDF -->
+        <div class="converter-card" id="word-to-pdf-card">
+          <h2>Word to PDF</h2>
+
+          <div class="upload-area" id="upload-area-word">
+            <input type="file" id="file-input-word" accept=".doc,.docx" hidden />
+            <div class="upload-content">
+              <p class="upload-title">Drop your Word file here</p>
+              <p class="upload-subtitle">or click to browse</p>
+              <button type="button" id="browse-btn-word">Choose Word file</button>
+            </div>
+          </div>
+
+          <div class="file-info" id="file-info-word" hidden>
+            <span id="file-name-word"></span>
+            <span id="file-size-word"></span>
+          </div>
+
+          <button type="button" id="convert-btn-word" class="primary-btn" disabled>
+            Convert to PDF
+          </button>
+
+          <div class="status" id="status-word"></div>
+        </div>
+
+        <!-- PDF to Word -->
+        <div class="converter-card" id="pdf-to-word-card" style="display:none">
+          <h2>PDF to Word</h2>
+
+          <div class="upload-area" id="upload-area-pdf">
+            <input type="file" id="file-input-pdf" accept=".pdf" hidden />
+            <div class="upload-content">
+              <p class="upload-title">Drop your PDF file here</p>
+              <p class="upload-subtitle">or click to browse</p>
+              <button type="button" id="browse-btn-pdf">Choose PDF file</button>
+            </div>
+          </div>
+
+          <div class="file-info" id="file-info-pdf" hidden>
+            <span id="file-name-pdf"></span>
+            <span id="file-size-pdf"></span>
+          </div>
+
+          <button type="button" id="convert-btn-pdf" class="primary-btn" disabled>
+            Convert to Word
+          </button>
+
+          <div class="status" id="status-pdf"></div>
+
+          <div class="online-tip">
+            <p><strong>Note:</strong> This is a basic local PDF → Word conversion using LibreOffice. The result may need manual editing (text boxes, layout changes).</p>
+            <p>For higher quality conversion, you can also try:</p>
+            <ul>
+              <li><a href="https://www.ilovepdf.com/pdf_to_word" target="_blank" rel="noopener">iLovePDF PDF to Word</a></li>
+              <li><a href="https://smallpdf.com/pdf-to-word" target="_blank" rel="noopener">Smallpdf PDF to Word</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Compress PDF -->
+        <div class="converter-card" id="compress-pdf-card" style="display:none">
+          <h2>Compress PDF</h2>
+
+          <div class="upload-area" id="upload-area-compress">
+            <input type="file" id="file-input-compress" accept=".pdf" hidden />
+            <div class="upload-content">
+              <p class="upload-title">Drop your PDF file here</p>
+              <p class="upload-subtitle">or click to browse</p>
+              <button type="button" id="browse-btn-compress">Choose PDF file</button>
+            </div>
+          </div>
+
+          <div class="file-info" id="file-info-compress" hidden>
+            <span id="file-name-compress"></span>
+            <span id="file-size-compress"></span>
+          </div>
+
+          <button type="button" id="convert-btn-compress" class="primary-btn" disabled>
+            Compress PDF
+          </button>
+
+          <div class="status" id="status-compress"></div>
+
+          <div class="compress-info">
+            <p>This tool re-exports your PDF using LibreOffice. In many cases, the file size will be similar to the original.</p>
+            <p>For stronger compression, you can also try online tools:</p>
+            <ul>
+              <li><a href="https://smallpdf.com/compress-pdf" target="_blank" rel="noopener">Smallpdf Compress PDF</a></li>
+              <li><a href="https://www.ilovepdf.com/compress_pdf" target="_blank" rel="noopener">iLovePDF Compress PDF</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Split PDF -->
+        <div class="converter-card" id="split-pdf-card" style="display:none">
+          <h2>Split PDF</h2>
+
+          <div class="upload-area" id="upload-area-split">
+            <input type="file" id="file-input-split" accept=".pdf" hidden />
+            <div class="upload-content">
+              <p class="upload-title">Drop your PDF file here</p>
+              <p class="upload-subtitle">Each page will be saved as a separate PDF inside a ZIP file.</p>
+              <button type="button" id="browse-btn-split">Choose PDF file</button>
+            </div>
+          </div>
+
+          <div class="file-info" id="file-info-split" hidden>
+            <span id="file-name-split"></span>
+            <span id="file-size-split"></span>
+          </div>
+
+          <button type="button" id="convert-btn-split" class="primary-btn" disabled>
+            Split PDF
+          </button>
+
+          <div class="status" id="status-split"></div>
+        </div>
+
+        <!-- Merge PDF -->
+        <div class="converter-card" id="merge-pdf-card" style="display:none">
+          <h2>Merge PDF</h2>
+
+          <div class="upload-area" id="upload-area-merge">
+            <input type="file" id="file-input-merge" accept=".pdf" multiple hidden />
+            <div class="upload-content">
+              <p class="upload-title">Drop multiple PDF files here</p>
+              <p class="upload-subtitle">They will be combined into a single PDF in the selected order.</p>
+              <button type="button" id="browse-btn-merge">Choose PDF files</button>
+            </div>
+          </div>
+
+          <div class="file-info" id="file-info-merge" hidden>
+            <span id="file-count-merge"></span>
+            <span id="file-size-merge"></span>
+          </div>
+
+          <button type="button" id="convert-btn-merge" class="primary-btn" disabled>
+            Merge PDFs
+          </button>
+
+          <div class="status" id="status-merge"></div>
+        </div>
+
+        <!-- Sign PDF -->
+        <div class="converter-card" id="sign-pdf-card" style="display:none">
+          <h2>Sign PDF</h2>
+
+          <!-- PDF file -->
+          <div class="upload-area" id="upload-area-sign-pdf">
+            <input type="file" id="file-input-sign-pdf" accept=".pdf" hidden />
+            <div class="upload-content">
+              <p class="upload-title">Drop the PDF you want to sign</p>
+              <p class="upload-subtitle">or click to browse</p>
+              <button type="button" id="browse-btn-sign-pdf">Choose PDF file</button>
+            </div>
+          </div>
+
+          <div class="file-info" id="file-info-sign-pdf" hidden>
+            <span id="file-name-sign-pdf"></span>
+            <span id="file-size-sign-pdf"></span>
+          </div>
+
+          <!-- Signature image -->
+          <div class="upload-area" id="upload-area-sign-image" style="margin-top:10px;">
+            <input type="file" id="file-input-sign-image" accept=".png,.jpg,.jpeg" hidden />
+            <div class="upload-content">
+              <p class="upload-title">Drop your signature image</p>
+              <p class="upload-subtitle">PNG with transparent background works best.</p>
+              <button type="button" id="browse-btn-sign-image">Choose signature image</button>
+            </div>
+          </div>
+
+          <div class="file-info" id="file-info-sign-image" hidden>
+            <span id="file-name-sign-image"></span>
+            <span id="file-size-sign-image"></span>
+          </div>
+
+          <!-- Page number -->
+          <div style="margin-top:10px; display:flex; gap:8px; align-items:center; font-size:12px; color:#e5e7eb;">
+            <label for="page-input-sign" style="white-space:nowrap;">Page number:</label>
+            <input
+              type="number"
+              id="page-input-sign"
+              min="1"
+              value="1"
+              style="flex:1; padding:4px 6px; border-radius:8px; border:1px solid rgba(148,163,184,0.6); background:#020617; color:#e5e7eb; font-size:12px;"
+            />
+          </div>
+
+          <button type="button" id="sign-btn" class="primary-btn" disabled>
+            Add signature
+          </button>
+
+          <div class="status" id="status-sign"></div>
+        </div>
+
+        <!-- PNG to JPG -->
+        <div class="converter-card" id="png-to-jpg-card" style="display:none">
+          <h2>PNG to JPG</h2>
+
+          <div class="upload-area" id="upload-area-png">
+            <input type="file" id="file-input-png" accept=".png" hidden />
+            <div class="upload-content">
+              <p class="upload-title">Drop your PNG image here</p>
+              <p class="upload-subtitle">or click to browse</p>
+              <button type="button" id="browse-btn-png">Choose PNG image</button>
+            </div>
+          </div>
+
+          <div class="file-info" id="file-info-png" hidden>
+            <span id="file-name-png"></span>
+            <span id="file-size-png"></span>
+          </div>
+
+          <button type="button" id="convert-btn-png" class="primary-btn" disabled>
+            Convert to JPG
+          </button>
+
+          <div class="status" id="status-png"></div>
+        </div>
+
+        <!-- JPG to PNG -->
+        <div class="converter-card" id="jpg-to-png-card" style="display:none">
+          <h2>JPG to PNG</h2>
+
+          <div class="upload-area" id="upload-area-jpg">
+            <input type="file" id="file-input-jpg" accept=".jpg,.jpeg" hidden />
+            <div class="upload-content">
+              <p class="upload-title">Drop your JPG image here</p>
+              <p class="upload-subtitle">or click to browse</p>
+              <button type="button" id="browse-btn-jpg">Choose JPG image</button>
+            </div>
+          </div>
+
+          <div class="file-info" id="file-info-jpg" hidden>
+            <span id="file-name-jpg"></span>
+            <span id="file-size-jpg"></span>
+          </div>
+
+          <button type="button" id="convert-btn-jpg" class="primary-btn" disabled>
+            Convert to PNG
+          </button>
+
+          <div class="status" id="status-jpg"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container features-inner">
+        <div class="feature-card">
+          <h3>High quality</h3>
+          <p>Keeps layout, fonts and images as in the original file when converting Word to PDF.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Runs locally</h3>
+          <p>All conversions happen on your machine using LibreOffice, pdf-lib, sharp and local libraries.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Flexible tools</h3>
+          <p>Convert, compress, split, merge, sign PDFs and convert PNG/JPG images without uploading them to external servers.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 DocTools. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tool switcher
+    const tabs = document.querySelectorAll(".tool-tab");
+    const wordCard = document.getElementById("word-to-pdf-card");
+    const pdfCard = document.getElementById("pdf-to-word-card");
+    const compressCard = document.getElementById("compress-pdf-card");
+    const splitCard = document.getElementById("split-pdf-card");
+    const mergeCard = document.getElementById("merge-pdf-card");
+    const signCard = document.getElementById("sign-pdf-card");
+    const pngCard = document.getElementById("png-to-jpg-card");
+    const jpgCard = document.getElementById("jpg-to-png-card");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const tool = tab.getAttribute("data-tool");
+
+        wordCard.style.display = "none";
+        pdfCard.style.display = "none";
+        compressCard.style.display = "none";
+        splitCard.style.display = "none";
+        mergeCard.style.display = "none";
+        signCard.style.display = "none";
+        pngCard.style.display = "none";
+        jpgCard.style.display = "none";
+
+        if (tool === "word-to-pdf") wordCard.style.display = "";
+        else if (tool === "pdf-to-word") pdfCard.style.display = "";
+        else if (tool === "compress-pdf") compressCard.style.display = "";
+        else if (tool === "split-pdf") splitCard.style.display = "";
+        else if (tool === "merge-pdf") mergeCard.style.display = "";
+        else if (tool === "sign-pdf") signCard.style.display = "";
+        else if (tool === "png-to-jpg") pngCard.style.display = "";
+        else if (tool === "jpg-to-png") jpgCard.style.display = "";
+      });
+    });
+
+    function formatSize(bytes) {
+      if (!bytes && bytes !== 0) return "";
+      const kb = bytes / 1024;
+      if (kb < 1024) return kb.toFixed(1) + " KB";
+      const mb = kb / 1024;
+      return mb.toFixed(1) + " MB";
+    }
+
+    // ===== Word -> PDF =====
+    const uploadAreaWord = document.getElementById("upload-area-word");
+    const fileInputWord = document.getElementById("file-input-word");
+    const browseBtnWord = document.getElementById("browse-btn-word");
+    const fileInfoWord = document.getElementById("file-info-word");
+    const fileNameWord = document.getElementById("file-name-word");
+    const fileSizeWord = document.getElementById("file-size-word");
+    const convertBtnWord = document.getElementById("convert-btn-word");
+    const statusWord = document.getElementById("status-word");
+    let selectedWordFile = null;
+
+    function setStatusWord(msg) {
+      statusWord.textContent = msg;
+    }
+
+    browseBtnWord.addEventListener("click", () => fileInputWord.click());
+    uploadAreaWord.addEventListener("click", () => fileInputWord.click());
+
+    fileInputWord.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      handleWordFile(file);
+    });
+
+    uploadAreaWord.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadAreaWord.classList.add("dragover");
+    });
+
+    uploadAreaWord.addEventListener("dragleave", () => {
+      uploadAreaWord.classList.remove("dragover");
+    });
+
+    uploadAreaWord.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadAreaWord.classList.remove("dragover");
+      const file = e.dataTransfer.files[0];
+      handleWordFile(file);
+    });
+
+    function handleWordFile(file) {
+      if (!file) return;
+      const ext = file.name.split(".").pop().toLowerCase();
+      if (!["doc", "docx"].includes(ext)) {
+        setStatusWord("Please upload a .doc or .docx file.");
+        selectedWordFile = null;
+        fileInfoWord.hidden = true;
+        convertBtnWord.disabled = true;
+        return;
+      }
+      selectedWordFile = file;
+      fileNameWord.textContent = file.name;
+      fileSizeWord.textContent = formatSize(file.size);
+      fileInfoWord.hidden = false;
+      convertBtnWord.disabled = false;
+      setStatusWord("");
+    }
+
+    convertBtnWord.addEventListener("click", async () => {
+      if (!selectedWordFile) return;
+
+      convertBtnWord.disabled = true;
+      setStatusWord("Uploading and converting…");
+
+      const formData = new FormData();
+      formData.append("file", selectedWordFile);
+
+      try {
+        const response = await fetch("/api/word-to-pdf", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          setStatusWord(data.error || "Conversion failed.");
+          convertBtnWord.disabled = false;
+          return;
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download =
+          selectedWordFile.name.replace(/\.(docx?|DOCX?)$/, "") + ".pdf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        setStatusWord("Conversion finished. Your PDF is ready to download.");
+      } catch (err) {
+        setStatusWord("Network or server error.");
+      } finally {
+        convertBtnWord.disabled = false;
+      }
+    });
+
+    // ===== PDF -> Word =====
+    const uploadAreaPdf = document.getElementById("upload-area-pdf");
+    const fileInputPdf = document.getElementById("file-input-pdf");
+    const browseBtnPdf = document.getElementById("browse-btn-pdf");
+    const fileInfoPdf = document.getElementById("file-info-pdf");
+    const fileNamePdf = document.getElementById("file-name-pdf");
+    const fileSizePdf = document.getElementById("file-size-pdf");
+    const convertBtnPdf = document.getElementById("convert-btn-pdf");
+    const statusPdf = document.getElementById("status-pdf");
+    let selectedPdfFile = null;
+
+    function setStatusPdf(msg) {
+      statusPdf.textContent = msg;
+    }
+
+    browseBtnPdf.addEventListener("click", () => fileInputPdf.click());
+    uploadAreaPdf.addEventListener("click", () => fileInputPdf.click());
+
+    fileInputPdf.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      handlePdfFile(file);
+    });
+
+    uploadAreaPdf.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadAreaPdf.classList.add("dragover");
+    });
+
+    uploadAreaPdf.addEventListener("dragleave", () => {
+      uploadAreaPdf.classList.remove("dragover");
+    });
+
+    uploadAreaPdf.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadAreaPdf.classList.remove("dragover");
+      const file = e.dataTransfer.files[0];
+      handlePdfFile(file);
+    });
+
+    function handlePdfFile(file) {
+      if (!file) return;
+      const ext = file.name.split(".").pop().toLowerCase();
+      if (ext !== "pdf") {
+        setStatusPdf("Please upload a .pdf file.");
+        selectedPdfFile = null;
+        fileInfoPdf.hidden = true;
+        convertBtnPdf.disabled = true;
+        return;
+      }
+      selectedPdfFile = file;
+      fileNamePdf.textContent = file.name;
+      fileSizePdf.textContent = formatSize(file.size);
+      fileInfoPdf.hidden = false;
+      convertBtnPdf.disabled = false;
+      setStatusPdf("");
+    }
+
+    convertBtnPdf.addEventListener("click", async () => {
+      if (!selectedPdfFile) return;
+
+      convertBtnPdf.disabled = true;
+      setStatusPdf("Uploading and converting…");
+
+      const formData = new FormData();
+      formData.append("file", selectedPdfFile);
+
+      try {
+        const response = await fetch("/api/pdf-to-word", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          setStatusPdf(data.error || "Conversion failed.");
+          convertBtnPdf.disabled = false;
+          return;
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download =
+          selectedPdfFile.name.replace(/\.pdf$/i, "") + ".docx";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        setStatusPdf("Conversion finished. Your Word file is ready to download.");
+      } catch (err) {
+        setStatusPdf("Network or server error.");
+      } finally {
+        convertBtnPdf.disabled = false;
+      }
+    });
+
+    // ===== Compress PDF =====
+    const uploadAreaCompress = document.getElementById("upload-area-compress");
+    const fileInputCompress = document.getElementById("file-input-compress");
+    const browseBtnCompress = document.getElementById("browse-btn-compress");
+    const fileInfoCompress = document.getElementById("file-info-compress");
+    const fileNameCompress = document.getElementById("file-name-compress");
+    const fileSizeCompress = document.getElementById("file-size-compress");
+    const convertBtnCompress = document.getElementById("convert-btn-compress");
+    const statusCompress = document.getElementById("status-compress");
+    let selectedCompressFile = null;
+
+    function setStatusCompress(msg) {
+      statusCompress.textContent = msg;
+    }
+
+    browseBtnCompress.addEventListener("click", () => fileInputCompress.click());
+    uploadAreaCompress.addEventListener("click", () => fileInputCompress.click());
+
+    fileInputCompress.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      handleCompressFile(file);
+    });
+
+    uploadAreaCompress.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadAreaCompress.classList.add("dragover");
+    });
+
+    uploadAreaCompress.addEventListener("dragleave", () => {
+      uploadAreaCompress.classList.remove("dragover");
+    });
+
+    uploadAreaCompress.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadAreaCompress.classList.remove("dragover");
+      const file = e.dataTransfer.files[0];
+      handleCompressFile(file);
+    });
+
+    function handleCompressFile(file) {
+      if (!file) return;
+      const ext = file.name.split(".").pop().toLowerCase();
+      if (ext !== "pdf") {
+        setStatusCompress("Please upload a .pdf file.");
+        selectedCompressFile = null;
+        fileInfoCompress.hidden = true;
+        convertBtnCompress.disabled = true;
+        return;
+      }
+      selectedCompressFile = file;
+      fileNameCompress.textContent = file.name;
+      fileSizeCompress.textContent = formatSize(file.size);
+      fileInfoCompress.hidden = false;
+      convertBtnCompress.disabled = false;
+      setStatusCompress("");
+    }
+
+    convertBtnCompress.addEventListener("click", async () => {
+      if (!selectedCompressFile) return;
+
+      convertBtnCompress.disabled = true;
+      setStatusCompress("Uploading and compressing…");
+
+      const formData = new FormData();
+      formData.append("file", selectedCompressFile);
+
+      try {
+        const response = await fetch("/api/compress-pdf", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          setStatusCompress(data.error || "Compression failed.");
+          convertBtnCompress.disabled = false;
+          return;
+        }
+
+        const compressionRatio = response.headers.get("X-Compression-Ratio");
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download =
+          selectedCompressFile.name.replace(/\.pdf$/i, "") + "_compressed.pdf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        const msg = compressionRatio
+          ? `Compression finished. Size reduced by ${compressionRatio}%. Your PDF is ready to download.`
+          : "Compression finished. Your PDF is ready to download.";
+        setStatusCompress(msg);
+      } catch (err) {
+        setStatusCompress("Network or server error.");
+      } finally {
+        convertBtnCompress.disabled = false;
+      }
+    });
+
+    // ===== Split PDF =====
+    const uploadAreaSplit = document.getElementById("upload-area-split");
+    const fileInputSplit = document.getElementById("file-input-split");
+    const browseBtnSplit = document.getElementById("browse-btn-split");
+    const fileInfoSplit = document.getElementById("file-info-split");
+    const fileNameSplit = document.getElementById("file-name-split");
+    const fileSizeSplit = document.getElementById("file-size-split");
+    const convertBtnSplit = document.getElementById("convert-btn-split");
+    const statusSplit = document.getElementById("status-split");
+    let selectedSplitFile = null;
+
+    function setStatusSplit(msg) {
+      statusSplit.textContent = msg;
+    }
+
+    browseBtnSplit.addEventListener("click", () => fileInputSplit.click());
+    uploadAreaSplit.addEventListener("click", () => fileInputSplit.click());
+
+    fileInputSplit.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      handleSplitFile(file);
+    });
+
+    uploadAreaSplit.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadAreaSplit.classList.add("dragover");
+    });
+
+    uploadAreaSplit.addEventListener("dragleave", () => {
+      uploadAreaSplit.classList.remove("dragover");
+    });
+
+    uploadAreaSplit.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadAreaSplit.classList.remove("dragover");
+      const file = e.dataTransfer.files[0];
+      handleSplitFile(file);
+    });
+
+    function handleSplitFile(file) {
+      if (!file) return;
+      const ext = file.name.split(".").pop().toLowerCase();
+      if (ext !== "pdf") {
+        setStatusSplit("Please upload a .pdf file.");
+        selectedSplitFile = null;
+        fileInfoSplit.hidden = true;
+        convertBtnSplit.disabled = true;
+        return;
+      }
+      selectedSplitFile = file;
+      fileNameSplit.textContent = file.name;
+      fileSizeSplit.textContent = formatSize(file.size);
+      fileInfoSplit.hidden = false;
+      convertBtnSplit.disabled = false;
+      setStatusSplit("");
+    }
+
+    convertBtnSplit.addEventListener("click", async () => {
+      if (!selectedSplitFile) return;
+
+      convertBtnSplit.disabled = true;
+      setStatusSplit("Uploading and splitting…");
+
+      const formData = new FormData();
+      formData.append("file", selectedSplitFile);
+
+      try {
+        const response = await fetch("/api/split-pdf", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          setStatusSplit(data.error || "Split failed.");
+          convertBtnSplit.disabled = false;
+          return;
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download =
+          selectedSplitFile.name.replace(/\.pdf$/i, "") + "_split.zip";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        setStatusSplit("Split finished. A ZIP with all pages is ready to download.");
+      } catch (err) {
+        setStatusSplit("Network or server error.");
+      } finally {
+        convertBtnSplit.disabled = false;
+      }
+    });
+
+    // ===== Merge PDF =====
+    const uploadAreaMerge = document.getElementById("upload-area-merge");
+    const fileInputMerge = document.getElementById("file-input-merge");
+    const browseBtnMerge = document.getElementById("browse-btn-merge");
+    const fileInfoMerge = document.getElementById("file-info-merge");
+    const fileCountMerge = document.getElementById("file-count-merge");
+    const fileSizeMerge = document.getElementById("file-size-merge");
+    const convertBtnMerge = document.getElementById("convert-btn-merge");
+    const statusMerge = document.getElementById("status-merge");
+    let selectedMergeFiles = [];
+
+    function setStatusMerge(msg) {
+      statusMerge.textContent = msg;
+    }
+
+    browseBtnMerge.addEventListener("click", () => fileInputMerge.click());
+    uploadAreaMerge.addEventListener("click", () => fileInputMerge.click());
+
+    fileInputMerge.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files);
+      handleMergeFiles(files);
+    });
+
+    uploadAreaMerge.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadAreaMerge.classList.add("dragover");
+    });
+
+    uploadAreaMerge.addEventListener("dragleave", () => {
+      uploadAreaMerge.classList.remove("dragover");
+    });
+
+    uploadAreaMerge.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadAreaMerge.classList.remove("dragover");
+      const files = Array.from(e.dataTransfer.files);
+      handleMergeFiles(files);
+    });
+
+    function handleMergeFiles(files) {
+      const pdfFiles = files.filter((file) =>
+        file.name.toLowerCase().endsWith(".pdf")
+      );
+      if (pdfFiles.length === 0) {
+        setStatusMerge("Please upload at least one .pdf file.");
+        selectedMergeFiles = [];
+        fileInfoMerge.hidden = true;
+        convertBtnMerge.disabled = true;
+        return;
+      }
+
+      if (pdfFiles.length > 20) {
+        setStatusMerge("You can merge up to 20 PDF files at once.");
+        selectedMergeFiles = [];
+        fileInfoMerge.hidden = true;
+        convertBtnMerge.disabled = true;
+        return;
+      }
+
+      selectedMergeFiles = pdfFiles;
+
+      const totalSize = pdfFiles.reduce((sum, f) => sum + f.size, 0);
+      fileCountMerge.textContent = `${pdfFiles.length} file(s) selected`;
+      fileSizeMerge.textContent = formatSize(totalSize);
+      fileInfoMerge.hidden = false;
+      convertBtnMerge.disabled = false;
+      setStatusMerge("");
+    }
+
+    convertBtnMerge.addEventListener("click", async () => {
+      if (!selectedMergeFiles.length) return;
+
+      convertBtnMerge.disabled = true;
+      setStatusMerge("Uploading and merging…");
+
+      const formData = new FormData();
+      selectedMergeFiles.forEach((file) => {
+        formData.append("files", file);
+      });
+
+      try {
+        const response = await fetch("/api/merge-pdf", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          setStatusMerge(data.error || "Merge failed.");
+          convertBtnMerge.disabled = false;
+          return;
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "merged.pdf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        setStatusMerge("Merge finished. Your combined PDF is ready to download.");
+      } catch (err) {
+        setStatusMerge("Network or server error.");
+      } finally {
+        convertBtnMerge.disabled = false;
+      }
+    });
+
+    // ===== Sign PDF =====
+    const uploadAreaSignPdf = document.getElementById("upload-area-sign-pdf");
+    const fileInputSignPdf = document.getElementById("file-input-sign-pdf");
+    const browseBtnSignPdf = document.getElementById("browse-btn-sign-pdf");
+    const fileInfoSignPdf = document.getElementById("file-info-sign-pdf");
+    const fileNameSignPdf = document.getElementById("file-name-sign-pdf");
+    const fileSizeSignPdf = document.getElementById("file-size-sign-pdf");
+
+    const uploadAreaSignImage = document.getElementById("upload-area-sign-image");
+    const fileInputSignImage = document.getElementById("file-input-sign-image");
+    const browseBtnSignImage = document.getElementById("browse-btn-sign-image");
+    const fileInfoSignImage = document.getElementById("file-info-sign-image");
+    const fileNameSignImage = document.getElementById("file-name-sign-image");
+    const fileSizeSignImage = document.getElementById("file-size-sign-image");
+
+    const pageInputSign = document.getElementById("page-input-sign");
+    const signBtn = document.getElementById("sign-btn");
+    const statusSign = document.getElementById("status-sign");
+
+    let selectedSignPdf = null;
+    let selectedSignImage = null;
+
+    function setStatusSign(msg) {
+      statusSign.textContent = msg;
+    }
+
+    function updateSignButtonState() {
+      if (selectedSignPdf && selectedSignImage) {
+        signBtn.disabled = false;
+      } else {
+        signBtn.disabled = true;
+      }
+    }
+
+    // PDF upload for sign
+    browseBtnSignPdf.addEventListener("click", () => fileInputSignPdf.click());
+    uploadAreaSignPdf.addEventListener("click", () => fileInputSignPdf.click());
+
+    fileInputSignPdf.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      handleSignPdfFile(file);
+    });
+
+    uploadAreaSignPdf.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadAreaSignPdf.classList.add("dragover");
+    });
+
+    uploadAreaSignPdf.addEventListener("dragleave", () => {
+      uploadAreaSignPdf.classList.remove("dragover");
+    });
+
+    uploadAreaSignPdf.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadAreaSignPdf.classList.remove("dragover");
+      const file = e.dataTransfer.files[0];
+      handleSignPdfFile(file);
+    });
+
+    function handleSignPdfFile(file) {
+      if (!file) return;
+      const ext = file.name.split(".").pop().toLowerCase();
+      if (ext !== "pdf") {
+        setStatusSign("Please upload a .pdf file for signing.");
+        selectedSignPdf = null;
+        fileInfoSignPdf.hidden = true;
+        updateSignButtonState();
+        return;
+      }
+      selectedSignPdf = file;
+      fileNameSignPdf.textContent = file.name;
+      fileSizeSignPdf.textContent = formatSize(file.size);
+      fileInfoSignPdf.hidden = false;
+      setStatusSign("");
+      updateSignButtonState();
+    }
+
+    // Signature image upload
+    browseBtnSignImage.addEventListener("click", () => fileInputSignImage.click());
+    uploadAreaSignImage.addEventListener("click", () => fileInputSignImage.click());
+
+    fileInputSignImage.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      handleSignImageFile(file);
+    });
+
+    uploadAreaSignImage.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadAreaSignImage.classList.add("dragover");
+    });
+
+    uploadAreaSignImage.addEventListener("dragleave", () => {
+      uploadAreaSignImage.classList.remove("dragover");
+    });
+
+    uploadAreaSignImage.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadAreaSignImage.classList.remove("dragover");
+      const file = e.dataTransfer.files[0];
+      handleSignImageFile(file);
+    });
+
+    function handleSignImageFile(file) {
+      if (!file) return;
+      const ext = file.name.split(".").pop().toLowerCase();
+      if (!["png", "jpg", "jpeg"].includes(ext)) {
+        setStatusSign("Signature must be .png, .jpg or .jpeg.");
+        selectedSignImage = null;
+        fileInfoSignImage.hidden = true;
+        updateSignButtonState();
+        return;
+      }
+      selectedSignImage = file;
+      fileNameSignImage.textContent = file.name;
+      fileSizeSignImage.textContent = formatSize(file.size);
+      fileInfoSignImage.hidden = false;
+      setStatusSign("");
+      updateSignButtonState();
+    }
+
+    // Sign button
+    signBtn.addEventListener("click", async () => {
+      if (!selectedSignPdf || !selectedSignImage) return;
+
+      const pageIndex = parseInt(pageInputSign.value, 10);
+      if (isNaN(pageIndex) || pageIndex < 1) {
+        setStatusSign("Please enter a valid page number (1 or higher).");
+        return;
+      }
+
+      signBtn.disabled = true;
+      setStatusSign("Uploading and adding signature…");
+
+      const formData = new FormData();
+      formData.append("pdf", selectedSignPdf);
+      formData.append("signature", selectedSignImage);
+      formData.append("pageIndex", pageIndex.toString());
+
+      try {
+        const response = await fetch("/api/sign-pdf", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          setStatusSign(data.error || "Signing failed.");
+          signBtn.disabled = false;
+          return;
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download =
+          selectedSignPdf.name.replace(/\.pdf$/i, "") + "_signed.pdf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        setStatusSign("Signature added. Your signed PDF is ready to download.");
+      } catch (err) {
+        setStatusSign("Network or server error.");
+      } finally {
+        signBtn.disabled = false;
+      }
+    });
+
+    // ===== PNG -> JPG =====
+    const uploadAreaPng = document.getElementById("upload-area-png");
+    const fileInputPng = document.getElementById("file-input-png");
+    const browseBtnPng = document.getElementById("browse-btn-png");
+    const fileInfoPng = document.getElementById("file-info-png");
+    const fileNamePng = document.getElementById("file-name-png");
+    const fileSizePng = document.getElementById("file-size-png");
+    const convertBtnPng = document.getElementById("convert-btn-png");
+    const statusPng = document.getElementById("status-png");
+    let selectedPngFile = null;
+
+    function setStatusPng(msg) {
+      statusPng.textContent = msg;
+    }
+
+    browseBtnPng.addEventListener("click", () => fileInputPng.click());
+    uploadAreaPng.addEventListener("click", () => fileInputPng.click());
+
+    fileInputPng.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      handlePngFile(file);
+    });
+
+    uploadAreaPng.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadAreaPng.classList.add("dragover");
+    });
+
+    uploadAreaPng.addEventListener("dragleave", () => {
+      uploadAreaPng.classList.remove("dragover");
+    });
+
+    uploadAreaPng.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadAreaPng.classList.remove("dragover");
+      const file = e.dataTransfer.files[0];
+      handlePngFile(file);
+    });
+
+    function handlePngFile(file) {
+      if (!file) return;
+      const ext = file.name.split(".").pop().toLowerCase();
+      if (ext !== "png") {
+        setStatusPng("Please upload a .png image.");
+        selectedPngFile = null;
+        fileInfoPng.hidden = true;
+        convertBtnPng.disabled = true;
+        return;
+      }
+      selectedPngFile = file;
+      fileNamePng.textContent = file.name;
+      fileSizePng.textContent = formatSize(file.size);
+      fileInfoPng.hidden = false;
+      convertBtnPng.disabled = false;
+      setStatusPng("");
+    }
+
+    convertBtnPng.addEventListener("click", async () => {
+      if (!selectedPngFile) return;
+
+      convertBtnPng.disabled = true;
+      setStatusPng("Uploading and converting…");
+
+      const formData = new FormData();
+      formData.append("file", selectedPngFile);
+
+      try {
+        const response = await fetch("/api/png-to-jpg", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          setStatusPng(data.error || "Conversion failed.");
+          convertBtnPng.disabled = false;
+          return;
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download =
+          selectedPngFile.name.replace(/\.png$/i, "") + ".jpg";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        setStatusPng("Conversion finished. Your JPG image is ready to download.");
+      } catch (err) {
+        setStatusPng("Network or server error.");
+      } finally {
+        convertBtnPng.disabled = false;
+      }
+    });
+
+    // ===== JPG -> PNG =====
+    const uploadAreaJpg = document.getElementById("upload-area-jpg");
+    const fileInputJpg = document.getElementById("file-input-jpg");
+    const browseBtnJpg = document.getElementById("browse-btn-jpg");
+    const fileInfoJpg = document.getElementById("file-info-jpg");
+    const fileNameJpg = document.getElementById("file-name-jpg");
+    const fileSizeJpg = document.getElementById("file-size-jpg");
+    const convertBtnJpg = document.getElementById("convert-btn-jpg");
+    const statusJpg = document.getElementById("status-jpg");
+    let selectedJpgFile = null;
+
+    function setStatusJpg(msg) {
+      statusJpg.textContent = msg;
+    }
+
+    browseBtnJpg.addEventListener("click", () => fileInputJpg.click());
+    uploadAreaJpg.addEventListener("click", () => fileInputJpg.click());
+
+    fileInputJpg.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      handleJpgFile(file);
+    });
+
+    uploadAreaJpg.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadAreaJpg.classList.add("dragover");
+    });
+
+    uploadAreaJpg.addEventListener("dragleave", () => {
+      uploadAreaJpg.classList.remove("dragover");
+    });
+
+    uploadAreaJpg.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadAreaJpg.classList.remove("dragover");
+      const file = e.dataTransfer.files[0];
+      handleJpgFile(file);
+    });
+
+    function handleJpgFile(file) {
+      if (!file) return;
+      const ext = file.name.split(".").pop().toLowerCase();
+      if (!["jpg", "jpeg"].includes(ext)) {
+        setStatusJpg("Please upload a .jpg or .jpeg image.");
+        selectedJpgFile = null;
+        fileInfoJpg.hidden = true;
+        convertBtnJpg.disabled = true;
+        return;
+      }
+      selectedJpgFile = file;
+      fileNameJpg.textContent = file.name;
+      fileSizeJpg.textContent = formatSize(file.size);
+      fileInfoJpg.hidden = false;
+      convertBtnJpg.disabled = false;
+      setStatusJpg("");
+    }
+
+    convertBtnJpg.addEventListener("click", async () => {
+      if (!selectedJpgFile) return;
+
+      convertBtnJpg.disabled = true;
+      setStatusJpg("Uploading and converting…");
+
+      const formData = new FormData();
+      formData.append("file", selectedJpgFile);
+
+      try {
+        const response = await fetch("/api/jpg-to-png", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          setStatusJpg(data.error || "Conversion failed.");
+          convertBtnJpg.disabled = false;
+          return;
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download =
+          selectedJpgFile.name.replace(/\.(jpe?g)$/i, "") + ".png";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        setStatusJpg("Conversion finished. Your PNG image is ready to download.");
+      } catch (err) {
+        setStatusJpg("Network or server error.");
+      } finally {
+        convertBtnJpg.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
